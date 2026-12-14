@@ -63,23 +63,23 @@ export async function POST(request: Request) {
       });
 
     if (error || !data.session) {
-  console.error("LOGIN AUTH ERROR:", {
-    message: error?.message,
-    status: error?.status,
-    code: error?.code,
-  });
+      console.error("LOGIN AUTH ERROR:", {
+        message: error?.message,
+        status: error?.status,
+        code: error?.code,
+      });
 
-  return NextResponse.json(
-    { error: "Email atau password salah." },
-    { status: 401 }
-  );
-}
+      return NextResponse.json(
+        { error: "Email atau password salah." },
+        { status: 401 }
+      );
+    }
 
-    // Cari data responden berdasarkan email
+    // Cari identitas responden berdasarkan email
     const { data: profil, error: profilError } =
       await supabaseAdmin
         .from("responden")
-        .select("id")
+        .select("id, email, nama_lengkap")
         .ilike("email", emailLogin)
         .maybeSingle();
 
@@ -92,7 +92,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // Catat sesi login
+    // Catat sesi login yang sudah ada
     const { data: sesi, error: sesiError } =
       await supabaseAdmin
         .from("login_sessions")
@@ -110,6 +110,22 @@ export async function POST(request: Request) {
         { error: "Gagal mencatat sesi login." },
         { status: 500 }
       );
+    }
+
+    // Catat riwayat login khusus responden
+    const { error: riwayatError } =
+      await supabaseAdmin
+        .from("riwayat_login")
+        .insert({
+          responden_id: profil.id,
+          email: profil.email,
+          nama_pengguna: profil.nama_lengkap,
+          peran: "responden",
+          waktu_login: new Date().toISOString(),
+        });
+
+    if (riwayatError) {
+      console.error("Gagal mencatat riwayat login:", riwayatError);
     }
 
     return NextResponse.json({
