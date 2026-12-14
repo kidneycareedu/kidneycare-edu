@@ -63,11 +63,17 @@ export async function POST(request: Request) {
       });
 
     if (error || !data.session) {
-      return NextResponse.json(
-        { error: "Email atau password salah." },
-        { status: 401 }
-      );
-    }
+  console.error("LOGIN AUTH ERROR:", {
+    message: error?.message,
+    status: error?.status,
+    code: error?.code,
+  });
+
+  return NextResponse.json(
+    { error: "Email atau password salah." },
+    { status: 401 }
+  );
+}
 
     // Cari data responden berdasarkan email
     const { data: profil, error: profilError } =
