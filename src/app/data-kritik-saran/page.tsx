@@ -154,9 +154,6 @@ export default function DataKritikSaranPage() {
           <nav className="space-y-2">
             {[
               { nama: "Dashboard", href: "/dashboard-admin", ikon: "🏠" },
-              { nama: "Kelola Materi", href: "/kelola-materi", ikon: "📚" },
-              { nama: "Poster & Video", href: "/poster-video", ikon: "🎬" },
-              { nama: "Kelola Kuis", href: "/kelola-kuis", ikon: "📝" },
               { nama: "Data Responden", href: "/data-responden", ikon: "👥" },
               { nama: "Hasil & Progres", href: "/hasil-progres", ikon: "📊" },
               { nama: "Kritik & Saran", href: "/data-kritik-saran", ikon: "💌" },
