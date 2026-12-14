@@ -217,10 +217,9 @@ export default function Home() {
             <h2 className="mt-4 text-2xl font-black leading-tight text-[#176B4A] sm:text-3xl md:text-4xl">
               Mengapa Kesehatan Ginjal Perlu Dijaga?
             </h2>
-
-            <p className="mt-5 text-justify text-xs leading-7 text-[#5C6E61] sm:text-sm sm:leading-8">
-              Ginjal bekerja tanpa henti untuk menjaga tubuh tetap sehat dengan menyaring zat sisa, membuang kelebihan cairan, dan menjaga keseimbangan berbagai zat dalam darah. Jika kesehatan ginjal tidak diperhatikan, fungsinya dapat menurun dan berisiko menyebabkan masalah kesehatan. Menjaga kesehatan ginjal sejak remaja melalui pola makan sehat, minum air putih yang cukup, rutin beraktivitas fisik, dan bijak menggunakan obat merupakan langkah sederhana untuk melindungi ginjal hingga masa mendatang.
-            </p>
+<p className="mt-5 text-justify text-base leading-8 text-[#5C6E61] sm:text-lg sm:leading-9">
+  Ginjal bekerja tanpa henti untuk menjaga tubuh tetap sehat dengan menyaring zat sisa, membuang kelebihan cairan, dan menjaga keseimbangan berbagai zat dalam darah. Jika kesehatan ginjal tidak diperhatikan, fungsinya dapat menurun dan berisiko menyebabkan masalah kesehatan. Menjaga kesehatan ginjal sejak remaja melalui pola makan sehat, minum air putih yang cukup, rutin beraktivitas fisik, dan bijak menggunakan obat merupakan langkah sederhana untuk melindungi ginjal hingga masa mendatang.
+</p>
 
             <div className="mt-6 rounded-2xl border border-[#D8EBDD] bg-white/80 p-4 shadow-sm sm:p-5">
               <p className="text-sm font-black leading-relaxed text-[#168052] sm:text-base">
