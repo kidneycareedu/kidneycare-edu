@@ -162,9 +162,11 @@ export default function Home() {
         Apa itu KidneyCare?
       </h2>
 
-      <p className="mt-5 text-justify text-xs leading-7 text-[#587064] sm:text-sm sm:leading-8">
-        KidneyCare adalah website edukasi kesehatan yang dirancang khusus untuk remaja. Website ini menyajikan informasi mengenai gagal ginjal kronis, mulai dari pengertian, hingga upaya pencegahannya. Melalui materi yang menarik dan mudah dipahami, KidneyCare mengajak remaja untuk meningkatkan pengetahuan dan membangun kebiasaan sehat guna menjaga kesehatan ginjal sejak dini.
-      </p>
+     
+<p className="mt-5 text-justify text-base leading-8 text-[#587064] sm:text-lg sm:leading-9">
+  KidneyCare adalah website edukasi kesehatan yang dirancang khusus untuk remaja. Website ini menyajikan informasi mengenai gagal ginjal kronis, mulai dari pengertian, hingga upaya pencegahannya. Melalui materi yang menarik dan mudah dipahami, KidneyCare mengajak remaja untuk meningkatkan pengetahuan dan membangun kebiasaan sehat guna menjaga kesehatan ginjal sejak dini.
+</p>
+
 
       <div className="mt-6 flex flex-wrap gap-2">
         <span className="rounded-full bg-[#E8F7ED] px-3 py-2 text-[10px] font-bold text-[#36865B] sm:text-xs">📖 Informasi kesehatan</span>
