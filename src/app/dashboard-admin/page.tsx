@@ -28,13 +28,13 @@ export default function DashboardAdminPage() {
   const menus = [
     { name: "Dashboard", icon: "🏠", href: "/dashboard-admin" },
     { name: "Data Responden", icon: "👩‍🎓", href: "/data-responden" },
+    { name: "Riwayat Login", icon: "🕒", href: "/riwayat-login" },
     { name: "Hasil & Progres", icon: "📊", href: "/hasil-progres" },
     { name: "Kritik & Saran", icon: "💌", href: "/data-kritik-saran" },
   ];
 
   return (
     <main className="min-h-screen bg-[#F2FFF8] text-[#27345C]">
-
       {/* HEADER */}
       <header className="flex flex-wrap items-center justify-between gap-4 border-b-4 border-white bg-white px-5 py-4 shadow-sm sm:px-8">
         <Link href="/" className="flex items-center gap-3">
@@ -70,7 +70,6 @@ export default function DashboardAdminPage() {
       </header>
 
       <div className="mx-auto grid max-w-7xl gap-7 px-5 py-8 sm:px-8 lg:grid-cols-[250px_1fr]">
-
         {/* SIDEBAR */}
         <aside className="h-fit rounded-[2rem] border-4 border-white bg-white p-5 shadow-sm">
           <div className="mb-6 rounded-2xl bg-gradient-to-r from-[#B8ED00] to-[#00C878] p-5 text-white">
@@ -107,7 +106,6 @@ export default function DashboardAdminPage() {
 
         {/* KONTEN UTAMA */}
         <section className="min-w-0">
-
           <div className="mb-7">
             <span className="inline-block rounded-full bg-[#FFF0B8] px-4 py-2 text-xs font-black text-[#A87900]">
               RUANG KERJA ADMIN
@@ -125,7 +123,6 @@ export default function DashboardAdminPage() {
 
           {/* KARTU RINGKASAN */}
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-
             <div className="rounded-[1.7rem] border-4 border-white bg-[#D9F9E9] p-5 shadow-sm">
               <span className="text-3xl">👩‍🎓</span>
               <p className="mt-4 text-sm font-bold text-[#43866B]">
@@ -166,7 +163,6 @@ export default function DashboardAdminPage() {
                 Data belum tersedia
               </p>
             </div>
-
           </div>
 
           {/* AKSES CEPAT */}
@@ -194,14 +190,12 @@ export default function DashboardAdminPage() {
               ))}
             </div>
           </div>
-
         </section>
       </div>
 
       <footer className="px-5 pb-7 text-center text-xs font-semibold text-[#82908B]">
         © KidneyCare — Happy kidneys, happy life! 💚
       </footer>
-
     </main>
   );
 }
