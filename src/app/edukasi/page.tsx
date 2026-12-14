@@ -394,12 +394,12 @@ function toggleComplicationDetail(index: number) {
     <div className="mt-4 md:mt-7 grid items-center gap-3 md:gap-6 md:grid-cols-2">
       <div className="rounded-3xl bg-white p-3">
         <Image
-          src="/images/Ginjalku-ini.png"
-          alt="Ilustrasi organ ginjal"
-          width={500}
-          height={350}
-          className="mx-auto h-auto max-h-40 w-full object-contain md:max-h-64"
-        />
+  src="/images/Ginjalku-ini.png"
+  alt="Ilustrasi organ ginjal"
+  width={500}
+  height={350}
+  className="mx-auto h-auto max-h-40 w-full object-contain md:max-h-64"
+/>
       </div>
 
       <div className="rounded-2xl bg-white/80 p-4 md:rounded-3xl md:p-6">
