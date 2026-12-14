@@ -5,14 +5,17 @@ import crypto from "crypto";
 
 export async function POST(request: Request) {
   try {
-    const { username, password } = await request.json();
+    const { email, password } = await request.json();
 
     if (
-      username !== process.env.ADMIN_USERNAME ||
+      !email ||
+      !password ||
+      email.trim().toLowerCase() !==
+        process.env.ADMIN_EMAIL?.trim().toLowerCase() ||
       password !== process.env.ADMIN_PASSWORD
     ) {
       return NextResponse.json(
-        { error: "Nama pengguna atau password admin salah." },
+        { error: "Email atau password admin salah." },
         { status: 401 }
       );
     }
