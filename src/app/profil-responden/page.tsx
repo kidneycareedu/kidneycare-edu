@@ -7,9 +7,9 @@ import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 
 const avatarPilihan = [
-  { id: "kira", nama: "Kira", src: "/avatar/kira.png" },
-  { id: "kiko", nama: "Kiko", src: "/avatar/kiko.png" },
-  { id: "kiddy", nama: "Kiddy", src: "/avatar/kiddy.png" },
+  { id: "kira", nama: "Kira", src: "/Avatar/kira.png" },
+  { id: "kiko", nama: "Kiko", src: "/Avatar/kiko.png" },
+  { id: "kiddy", nama: "Kiddy", src: "/Avatar/kiddy.png" },
 ];
 
 const aktivitas = [
