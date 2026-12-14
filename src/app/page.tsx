@@ -175,8 +175,6 @@ export default function Home() {
   </div>
 </section>
 
-
-
       {/* PENTINGNYA KESEHATAN GINJAL */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#FFF5DE] via-[#FFF9E9] to-[#EAF8ED] px-4 py-14 sm:px-8 sm:py-20 md:px-16">
 

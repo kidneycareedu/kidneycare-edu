@@ -24,7 +24,7 @@ export async function POST(request: Request) {
       }
     );
 
-    const batasWaktu = new Date(Date.now() - 120 * 60 * 1000).toISOString();
+    const batasWaktu = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
 
     const { data: sesi, error: cekError } = await supabaseAdmin
       .from("login_sessions")
@@ -47,7 +47,7 @@ export async function POST(request: Request) {
         .is("waktu_logout", null);
 
       return NextResponse.json(
-        { error: "Sesi berakhir karena tidak ada aktivitas selama 120 menit (2 jam)." },
+        { error: "Sesi berakhir karena tidak ada aktivitas selama 24 jam." },
         { status: 401 }
       );
     }

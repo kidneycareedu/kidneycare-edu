@@ -56,7 +56,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const batasWaktu = Date.now() - 120 * 60 * 1000;
+    const batasWaktu = Date.now() - 24 * 60 * 60 * 1000;
 
     if (
       !sesi.aktivitas_terakhir ||
@@ -70,7 +70,7 @@ export async function POST(request: Request) {
 
       return NextResponse.json(
         {
-          error: "Sesi berakhir karena tidak aktif selama 120 menit (2 jam).",
+          error: "Sesi berakhir karena tidak aktif selama 24 jam.",
         },
         { status: 401 }
       );

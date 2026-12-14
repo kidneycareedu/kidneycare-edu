@@ -4,18 +4,36 @@ import { createClient } from "@supabase/supabase-js";
 
 export async function POST(request: Request) {
   try {
-    const { nama_lengkap, password } = await request.json();
+    const { email, password } = await request.json();
 
-    if (!nama_lengkap || !password) {
+    if (
+      typeof email !== "string" ||
+      typeof password !== "string" ||
+      !email.trim() ||
+      !password
+    ) {
       return NextResponse.json(
-        { error: "Nama lengkap dan password wajib diisi." },
+        { error: "Email dan password wajib diisi." },
         { status: 400 }
       );
     }
 
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+    if (!supabaseUrl || !serviceRoleKey || !anonKey) {
+      console.error("Konfigurasi Supabase untuk login belum lengkap.");
+
+      return NextResponse.json(
+        { error: "Konfigurasi server belum lengkap." },
+        { status: 500 }
+      );
+    }
+
     const supabaseAdmin = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!,
+      supabaseUrl,
+      serviceRoleKey,
       {
         auth: {
           autoRefreshToken: false,
@@ -25,72 +43,77 @@ export async function POST(request: Request) {
     );
 
     const supabaseAuth = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+      supabaseUrl,
+      anonKey,
+      {
+        auth: {
+          autoRefreshToken: false,
+          persistSession: false,
+        },
+      }
     );
 
-    const { data: responden, error: profilError } = await supabaseAdmin
-      .from("responden")
-      .select("email")
-      .ilike("nama_lengkap", nama_lengkap.trim());
+    const emailLogin = email.trim();
 
+    // Login menggunakan email dan password KidneyCare
+    const { data, error } =
+      await supabaseAuth.auth.signInWithPassword({
+        email: emailLogin,
+        password,
+      });
 
-    if (profilError || !responden || responden.length === 0) {
+    if (error || !data.session) {
       return NextResponse.json(
-        { error: "Nama lengkap atau password salah." },
+        { error: "Email atau password salah." },
         { status: 401 }
       );
     }
 
-    for (const akun of responden) {
-      const { data, error } =
-        await supabaseAuth.auth.signInWithPassword({
-          email: akun.email,
-          password,
-        });
-if (!error && data.session) {
-  const { data: profil, error: profilError } = await supabaseAdmin
-    .from("responden")
-    .select("id")
-    .ilike("email", akun.email)
-    .maybeSingle();
+    // Cari data responden berdasarkan email
+    const { data: profil, error: profilError } =
+      await supabaseAdmin
+        .from("responden")
+        .select("id")
+        .ilike("email", emailLogin)
+        .maybeSingle();
 
-  if (profilError || !profil) {
-    return NextResponse.json(
-      { error: "Data responden tidak ditemukan." },
-      { status: 404 }
-    );
-  }
+    if (profilError || !profil) {
+      console.error("Data responden tidak ditemukan:", profilError);
 
-  const { data: sesi, error: sesiError } = await supabaseAdmin
-    .from("login_sessions")
-    .insert({
-  responden_id: profil.id,
-  aktivitas_terakhir: new Date().toISOString(),
-})
-    .select("id")
-    .single();
-
-  if (sesiError || !sesi) {
-    return NextResponse.json(
-      { error: "Gagal mencatat sesi login." },
-      { status: 500 }
-    );
-  }
-
-  return NextResponse.json({
-    access_token: data.session.access_token,
-    refresh_token: data.session.refresh_token,
-    session_id: sesi.id,
-  });
-}
+      return NextResponse.json(
+        { error: "Data responden tidak ditemukan." },
+        { status: 404 }
+      );
     }
 
-    return NextResponse.json(
-      { error: "Nama lengkap atau password salah." },
-      { status: 401 }
-    );
-  } catch {
+    // Catat sesi login
+    const { data: sesi, error: sesiError } =
+      await supabaseAdmin
+        .from("login_sessions")
+        .insert({
+          responden_id: profil.id,
+          aktivitas_terakhir: new Date().toISOString(),
+        })
+        .select("id")
+        .single();
+
+    if (sesiError || !sesi) {
+      console.error("Gagal mencatat sesi login:", sesiError);
+
+      return NextResponse.json(
+        { error: "Gagal mencatat sesi login." },
+        { status: 500 }
+      );
+    }
+
+    return NextResponse.json({
+      access_token: data.session.access_token,
+      refresh_token: data.session.refresh_token,
+      session_id: sesi.id,
+    });
+  } catch (error) {
+    console.error("Kesalahan API login:", error);
+
     return NextResponse.json(
       { error: "Terjadi kesalahan pada server." },
       { status: 500 }
