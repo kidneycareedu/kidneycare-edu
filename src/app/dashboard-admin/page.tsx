@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 export default function DashboardAdminPage() {
-    const [totalResponden, setTotalResponden] = useState<number | null>(null);
+  const [totalResponden, setTotalResponden] = useState<number | null>(null);
 
   useEffect(() => {
     async function getTotalResponden() {
@@ -24,11 +24,9 @@ export default function DashboardAdminPage() {
 
     getTotalResponden();
   }, []);
+
   const menus = [
     { name: "Dashboard", icon: "🏠", href: "/dashboard-admin" },
-    { name: "Kelola Materi", icon: "📚", href: "/kelola-materi" },
-    { name: "Poster & Video", icon: "🎬", href: "/poster-video" },
-    { name: "Kelola Kuis", icon: "📝", href: "/kelola-kuis" },
     { name: "Data Responden", icon: "👩‍🎓", href: "/data-responden" },
     { name: "Hasil & Progres", icon: "📊", href: "/hasil-progres" },
     { name: "Kritik & Saran", icon: "💌", href: "/data-kritik-saran" },
@@ -50,23 +48,25 @@ export default function DashboardAdminPage() {
           />
           <div>
             <p className="text-xl font-black text-[#008C59]">KidneyCare</p>
-            <p className="text-xs font-bold text-[#82908B]">Admin Dashboard</p>
+            <p className="text-xs font-bold text-[#82908B]">
+              Admin Dashboard
+            </p>
           </div>
         </Link>
 
-       <button
-  type="button"
-  onClick={async () => {
-    await fetch("/api/admin/logout", {
-      method: "POST",
-    });
+        <button
+          type="button"
+          onClick={async () => {
+            await fetch("/api/admin/logout", {
+              method: "POST",
+            });
 
-    window.location.href = "/admin";
-  }}
-  className="rounded-xl bg-[#FFE7E0] px-5 py-3 text-sm font-black text-[#E45B42] transition hover:bg-[#FFD5CA]"
->
-  Keluar ↗
-</button>
+            window.location.href = "/admin";
+          }}
+          className="rounded-xl bg-[#FFE7E0] px-5 py-3 text-sm font-black text-[#E45B42] transition hover:bg-[#FFD5CA]"
+        >
+          Keluar ↗
+        </button>
       </header>
 
       <div className="mx-auto grid max-w-7xl gap-7 px-5 py-8 sm:px-8 lg:grid-cols-[250px_1fr]">
@@ -75,7 +75,9 @@ export default function DashboardAdminPage() {
         <aside className="h-fit rounded-[2rem] border-4 border-white bg-white p-5 shadow-sm">
           <div className="mb-6 rounded-2xl bg-gradient-to-r from-[#B8ED00] to-[#00C878] p-5 text-white">
             <p className="text-sm font-bold">Halo, Admin! 👋</p>
-            <h2 className="mt-1 text-2xl font-black">Selamat Datang</h2>
+            <h2 className="mt-1 text-2xl font-black">
+              Selamat Datang
+            </h2>
             <p className="mt-2 text-xs font-semibold">
               Kelola edukasi KidneyCare di sini.
             </p>
@@ -126,27 +128,43 @@ export default function DashboardAdminPage() {
 
             <div className="rounded-[1.7rem] border-4 border-white bg-[#D9F9E9] p-5 shadow-sm">
               <span className="text-3xl">👩‍🎓</span>
-              <p className="mt-4 text-sm font-bold text-[#43866B]">Total Responden</p>
+              <p className="mt-4 text-sm font-bold text-[#43866B]">
+                Total Responden
+              </p>
               <p className="mt-1 text-3xl font-black text-[#008C59]">
-  {totalResponden === null ? "..." : totalResponden}
-</p>
-<p className="mt-1 text-xs text-[#648477]">
-  {totalResponden === null ? "Memuat data..." : "Siswa terdaftar"}
-</p>
+                {totalResponden === null ? "..." : totalResponden}
+              </p>
+              <p className="mt-1 text-xs text-[#648477]">
+                {totalResponden === null
+                  ? "Memuat data..."
+                  : "Siswa terdaftar"}
+              </p>
             </div>
 
             <div className="rounded-[1.7rem] border-4 border-white bg-[#E0F5FF] p-5 shadow-sm">
               <span className="text-3xl">📚</span>
-              <p className="mt-4 text-sm font-bold text-[#4783A0]">Materi Edukasi</p>
-              <p className="mt-1 text-3xl font-black text-[#1686B7]">—</p>
-              <p className="mt-1 text-xs text-[#64869A]">Data belum tersedia</p>
+              <p className="mt-4 text-sm font-bold text-[#4783A0]">
+                Materi Edukasi
+              </p>
+              <p className="mt-1 text-3xl font-black text-[#1686B7]">
+                —
+              </p>
+              <p className="mt-1 text-xs text-[#64869A]">
+                Data belum tersedia
+              </p>
             </div>
 
             <div className="rounded-[1.7rem] border-4 border-white bg-[#FFF0D5] p-5 shadow-sm">
               <span className="text-3xl">📝</span>
-              <p className="mt-4 text-sm font-bold text-[#A77A36]">Kuis</p>
-              <p className="mt-1 text-3xl font-black text-[#D58A17]">—</p>
-              <p className="mt-1 text-xs text-[#9A8059]">Data belum tersedia</p>
+              <p className="mt-4 text-sm font-bold text-[#A77A36]">
+                Kuis
+              </p>
+              <p className="mt-1 text-3xl font-black text-[#D58A17]">
+                —
+              </p>
+              <p className="mt-1 text-xs text-[#9A8059]">
+                Data belum tersedia
+              </p>
             </div>
 
           </div>
